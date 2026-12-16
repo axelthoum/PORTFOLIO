@@ -99,6 +99,16 @@ const experience = defineCollection({
     end: z.string(),
     order: z.number(),
     cover: z.object({ from: z.string(), to: z.string() }),
+    /** Optional company logo in public/logos/. Falls back to the gradient cover. */
+    logo: z
+      .object({
+        src: z.string(),
+        /** Tile colour behind the logo. */
+        background: z.string().default('#ffffff'),
+        /** `contain` adds padding around the logo; `cover` fills the tile (for square logos with their own background). */
+        fit: z.enum(['contain', 'cover']).default('contain'),
+      })
+      .optional(),
     highlights: z.array(z.string()).default([]),
     /** Slug of a related case study in src/content/work/. */
     caseStudy: z.string().optional(),
