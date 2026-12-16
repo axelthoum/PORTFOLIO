@@ -1,0 +1,67 @@
+---
+/** Sticky bar at the top of the main panel (also the mobile header). */
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import Download from '@lucide/astro/icons/download';
+import { getProfile } from '../lib/content';
+import Avatar from './Avatar.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  back?: boolean;
+}
+
+const { back = false } = Astro.props;
+const profile = await getProfile();
+
+const mobileNav = [
+  { href: '/#work', label: 'Work' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#skills', label: 'Skills' },
+  { href: '/#contact', label: 'Contact' },
+];
+---
+
+<header
+  class="sticky top-0 z-30 border-b border-line/60 bg-surface/85 backdrop-blur-md lg:rounded-t-lg"
+>
+  <div class="flex items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <div class="flex min-w-0 items-center gap-3">
+      {
+        back ? (
+          <a
+            href="/#work"
+            class="flex items-center gap-2 rounded-full bg-app/60 py-2 pr-4 pl-3 text-sm font-bold text-fg hover:bg-surface-3"
+          >
+            <ArrowLeft size={18} />
+            All work
+          </a>
+        ) : (
+          <a href="/" class="flex items-center gap-3 lg:hidden">
+            <Avatar name={profile.name} photo={profile.photo} class="size-9" textClass="text-xs" />
+            <span class="truncate font-extrabold tracking-tight">{profile.name}</span>
+          </a>
+        )
+      }
+    </div>
+    <div class="flex shrink-0 items-center gap-2">
+      <ThemeToggle />
+      <a href={profile.cv} download class="btn btn-primary px-4 py-2.5 text-sm">
+        <Download size={16} />
+        <span>Download CV</span>
+      </a>
+    </div>
+  </div>
+  <nav aria-label="Sections" class="lg:hidden">
+    <ul class="flex gap-2 overflow-x-auto px-4 pb-3 sm:px-6">
+      {
+        mobileNav.map(({ href, label }) => (
+          <li>
+            <a href={href} class="chip whitespace-nowrap hover:bg-surface-2">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

@@ -1,5 +1,7 @@
 # Work experience, most recent first (`order`). `caseStudy` links to src/content/work/<slug>.md
 - id: ai-partners
+  # Short name shown on the thumbnail.
+  short: AI Partners
   company: AI Partners
   role: Agentic AI Engineer
   type: Work-study
@@ -14,6 +16,8 @@
   caseStudy: survey-platform
 
 - id: credit-agricole-assurances
+  # Short name shown on the thumbnail.
+  short: CA Assurances
   company: Crédit Agricole Assurances
   role: Data Scientist
   type: Work-study
@@ -27,6 +31,8 @@
     - Migrated SAS programs to Python.
 
 - id: inca
+  # Short name shown on the thumbnail.
+  short: INCa
   company: French National Cancer Institute (INCa)
   role: Data Analyst
   type: Internship

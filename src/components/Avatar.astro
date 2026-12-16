@@ -1,0 +1,31 @@
+---
+import { initials } from '../lib/content';
+
+interface Props {
+  name: string;
+  photo?: string;
+  class?: string;
+  /** Tailwind text size for the initials. */
+  textClass?: string;
+}
+
+const { name, photo, class: className = 'size-10', textClass = 'text-sm' } = Astro.props;
+---
+
+{
+  photo ? (
+    <img src={photo} alt={name} class:list={['rounded-full object-cover', className]} />
+  ) : (
+    <span
+      class:list={[
+        'cover grid shrink-0 place-items-center rounded-full font-extrabold tracking-tight',
+        className,
+        textClass,
+      ]}
+      style="--cover-from:#0f766e;--cover-to:#1e3a8a"
+      aria-hidden="true"
+    >
+      {initials(name)}
+    </span>
+  )
+}

@@ -1,0 +1,84 @@
+---
+/**
+ * High-level architecture of the internal survey platform.
+ * Only lists components that are part of the public case study.
+ */
+const ai = [
+  { title: 'Translation', detail: 'Gemini, hosted in Europe' },
+  { title: 'Name detection & masking', detail: 'Before publication' },
+  { title: 'Admin assistant', detail: 'Mistral' },
+];
+const app = [
+  'Survey in 5 languages',
+  'Participation tracking',
+  'Anonymised results & comments',
+  'PowerPoint reports (Python)',
+  'Action-plan tracking',
+];
+---
+
+<figure class="rounded-lg border border-line bg-surface-2 p-4 sm:p-6">
+  <figcaption class="mb-5 text-sm font-bold tracking-widest text-muted uppercase">
+    Architecture overview
+  </figcaption>
+
+  <div class="grid items-stretch gap-3 lg:grid-cols-[1fr_auto_1.4fr_auto_1.2fr]">
+    <!-- Users and sign-in -->
+    <div class="flex flex-col gap-3">
+      <div class="rounded-md bg-surface-3 p-4">
+        <p class="font-bold">Employees & administrators</p>
+        <p class="text-sm text-muted">774 employees · 5 languages</p>
+      </div>
+      <div class="rounded-md border border-line p-4">
+        <p class="font-bold">Microsoft Entra ID</p>
+        <p class="text-sm text-muted">Sign-in</p>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-center text-2xl text-muted" aria-hidden="true">
+      <span class="lg:hidden">↓</span><span class="hidden lg:inline">→</span>
+    </div>
+
+    <!-- Application -->
+    <div class="rounded-md border-2 border-accent/70 p-4">
+      <p class="font-bold">Survey platform</p>
+      <p class="mb-3 text-sm text-muted">Google Cloud Run · Paris region</p>
+      <ul class="grid gap-1.5 text-sm">
+        {app.map((item) => <li class="rounded bg-surface-3 px-3 py-1.5">{item}</li>)}
+      </ul>
+    </div>
+
+    <div class="flex items-center justify-center text-2xl text-muted" aria-hidden="true">
+      <span class="lg:hidden">↓</span><span class="hidden lg:inline">⇄</span>
+    </div>
+
+    <!-- AI layer and services -->
+    <div class="flex flex-col gap-3">
+      <div class="rounded-md bg-surface-3 p-4">
+        <p class="mb-2 font-bold">AI layer · 3 levels</p>
+        <ol class="grid gap-2 text-sm">
+          {
+            ai.map((level, index) => (
+              <li class="flex gap-3">
+                <span class="font-bold text-accent">{index + 1}</span>
+                <span>
+                  <span class="font-semibold">{level.title}</span>
+                  <span class="block text-muted">{level.detail}</span>
+                </span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="rounded-md border border-line p-4">
+        <p class="font-bold">Scaleway</p>
+        <p class="text-sm text-muted">Emails</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-3 rounded-md border border-dashed border-line p-4 text-sm">
+    <span class="font-bold">GitLab CI/CD</span>
+    <span class="text-muted"> · continuous integration and deployment</span>
+  </div>
+</figure>

@@ -1,0 +1,29 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
+
+interface Props {
+  item: CollectionEntry<'work'>;
+  headingLevel?: 'h3' | 'h4';
+}
+
+const { item, headingLevel: Heading = 'h3' } = Astro.props;
+const { data } = item;
+---
+
+<article class="group relative rounded-lg bg-surface-2 p-3 transition-colors hover:bg-surface-3 sm:p-4">
+  <Cover
+    from={data.cover.from}
+    to={data.cover.to}
+    value={data.metric.value}
+    caption={data.metric.label}
+    label={data.shortTitle}
+    class="mb-4"
+  />
+  <Heading class="font-bold leading-snug">
+    <a href={`/work/${item.id}/`} class="after:absolute after:inset-0 after:rounded-lg">
+      {data.title}
+    </a>
+  </Heading>
+  <p class="mt-1 text-sm text-muted">{data.category} · {data.year}</p>
+</article>

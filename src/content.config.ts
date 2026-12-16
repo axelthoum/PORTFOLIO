@@ -80,6 +80,7 @@ const experience = defineCollection({
   loader: file('src/data/experience.yaml'),
   schema: z.object({
     company: z.string(),
+    short: z.string(),
     role: z.string(),
     type: z.string(),
     location: z.string(),

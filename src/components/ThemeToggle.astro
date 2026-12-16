@@ -1,0 +1,38 @@
+---
+import Moon from '@lucide/astro/icons/moon';
+import Sun from '@lucide/astro/icons/sun';
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  class="grid size-10 place-items-center rounded-full bg-surface-3/80 text-fg transition hover:scale-105"
+  aria-label="Switch to light theme"
+>
+  <Sun size={18} class="theme-icon-sun" />
+  <Moon size={18} class="theme-icon-moon" />
+</button>
+
+<script>
+  function sync() {
+    const light = document.documentElement.dataset.theme === 'light';
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+      button.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+    });
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        /* storage unavailable: the choice lasts for this page only */
+      }
+      sync();
+    });
+  });
+
+  sync();
+</script>
