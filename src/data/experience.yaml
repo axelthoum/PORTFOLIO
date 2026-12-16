@@ -4,31 +4,35 @@
   short: AI Partners
   company: AI Partners
   role: Agentic AI Engineer
-  type: Work-study
+  type: Apprenticeship
   location: Paris, France
   start: Sept. 2026
-  end: Aug. 2027
+  end: Present
   order: 1
   cover: { from: "#0f766e", to: "#134e4a" }
   highlights:
-    - Consultant and engineer at the same time, from client needs to production.
-    - Designed and delivered an internal survey platform for an international food group, saving the client 4 to 12 weeks of work.
+    - "Designed and delivered end to end, as both consultant and engineer, an internal survey platform for an international food group: 774 employees, 5 languages, 4 to 12 weeks of work saved."
+    - "AI at three levels: translation (Gemini), detection and masking of names before publication, admin assistant (Mistral). Automated PowerPoint report generation in Python."
+    - Deployed to production on Google Cloud Run with GitLab CI/CD and Microsoft Entra ID authentication.
+    - "Built a Flask app ranking Copilot Studio champions through gamification for an international confectionery group: Gemini turns a dictated sprint story into structured data (JSON)."
+    - "Developed internal agentic automations: AI workflows and agents (n8n, LangChain, LangGraph)."
   caseStudy: survey-platform
 
 - id: credit-agricole-assurances
   # Short name shown on the thumbnail.
   short: CA Assurances
   company: Crédit Agricole Assurances
-  role: Data Scientist
-  type: Work-study
+  role: Data Scientist, Customer Analytics
+  type: Apprenticeship
   location: Paris, France
   start: Sept. 2025
   end: Aug. 2026
   order: 2
   cover: { from: "#15803d", to: "#14532d" }
   highlights:
-    - Built a company-wide churn score with machine learning.
-    - Migrated SAS programs to Python.
+    - Developed a company-wide churn score (machine learning) across all business lines, with the Scoring AI team.
+    - Propensity scores, customer segmentation and portfolio analyses for partner banks and distribution networks.
+    - Migrated SAS programs to Python ahead of their move to Google Cloud Platform (GCP).
 
 - id: inca
   # Short name shown on the thumbnail.
@@ -41,4 +45,5 @@
   end: Aug. 2025
   order: 3
   cover: { from: "#be185d", to: "#831843" }
-  highlights: []
+  highlights:
+    - "Built the cancer data visualization platform (R Shiny): interactive dashboards, sociodemographic and clinical segmentation, annual reporting."
