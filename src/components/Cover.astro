@@ -18,7 +18,8 @@ const { from, to, label, value, caption, size = 'md', class: className } = Astro
 
 <div
   class:list={[
-    'cover relative aspect-square overflow-hidden shadow-lg shadow-black/30',
+    // @container: text below scales with the cover's own width, not the screen's.
+    'cover @container relative aspect-square overflow-hidden shadow-lg shadow-black/30',
     size === 'sm' ? 'rounded-md' : 'rounded-lg',
     className,
   ]}
@@ -29,13 +30,13 @@ const { from, to, label, value, caption, size = 'md', class: className } = Astro
     size === 'sm' ? (
       <span class="absolute bottom-1 left-1.5 text-[0.6rem] leading-tight font-extrabold">{label}</span>
     ) : (
-      <div class="flex h-full flex-col justify-between p-3 sm:p-5">
+      <div class="flex h-full flex-col justify-between p-[7cqw]">
         {value && (
           <div>
             <p
               class:list={[
                 'font-extrabold leading-none tracking-tight',
-                size === 'lg' ? 'text-3xl sm:text-4xl' : 'text-xl sm:text-[1.7rem]',
+                'text-[clamp(1.1rem,12cqw,2.6rem)]',
               ]}
             >
               {value}
@@ -43,8 +44,8 @@ const { from, to, label, value, caption, size = 'md', class: className } = Astro
             {caption && (
               <p
                 class:list={[
-                  'mt-2 text-xs leading-snug font-semibold text-white/85 sm:text-sm',
-                  size === 'md' && 'hidden sm:block',
+                  // Hidden on small covers, where it would collide with the label.
+                  'mt-2 hidden text-[clamp(0.75rem,5.5cqw,0.95rem)] leading-snug font-semibold text-white/85 @[15rem]:block',
                 ]}
               >
                 {caption}
@@ -52,7 +53,7 @@ const { from, to, label, value, caption, size = 'md', class: className } = Astro
             )}
           </div>
         )}
-        <p class:list={['font-extrabold leading-tight', size === 'lg' ? 'text-xl' : 'text-sm sm:text-lg']}>
+        <p class="text-[clamp(0.8rem,7.5cqw,1.25rem)] leading-tight font-extrabold">
           {label}
         </p>
       </div>
