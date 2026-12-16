@@ -1,0 +1,137 @@
+---
+import ExternalLink from '@lucide/astro/icons/external-link';
+import type { GetStaticPaths } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import BrandIcon from '../../components/BrandIcon.astro';
+import Cover from '../../components/Cover.astro';
+import SurveyDiagram from '../../components/SurveyDiagram.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProfile, getWork } from '../../lib/content';
+
+export const getStaticPaths = (async () => {
+  const work = await getWork();
+  return work.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  item: CollectionEntry<'work'>;
+}
+
+const { item } = Astro.props;
+const { data } = item;
+const profile = await getProfile();
+const others = (await getWork()).filter((other) => other.id !== item.id);
+const isGithub = (href: string) => href.startsWith('https://github.com/');
+---
+
+<BaseLayout
+  title={`${data.shortTitle} · ${profile.name}`}
+  description={data.summary}
+  current={item.id}
+  back
+>
+  <article>
+    <!-- Header -->
+    <header
+      class="px-4 pt-8 pb-8 sm:px-6 lg:px-8 lg:pt-12"
+      style={`background-image:linear-gradient(to bottom, color-mix(in srgb, ${data.cover.from} 55%, transparent), transparent)`}
+    >
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:gap-8">
+        <Cover
+          size="lg"
+          from={data.cover.from}
+          to={data.cover.to}
+          value={data.metric.value}
+          caption={data.metric.label}
+          label={data.shortTitle}
+          class="w-48 shrink-0 shadow-2xl sm:w-56 lg:w-64"
+        />
+        <div class="min-w-0">
+          <p class="text-xs font-bold tracking-[0.2em] uppercase sm:text-sm">{data.category}</p>
+          <h1
+            class="mt-2 text-3xl leading-[1.08] font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl"
+          >
+            {data.title}
+          </h1>
+          <p class="mt-3 font-semibold">
+            {data.meta} · {data.year}
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <div class="space-y-10 px-4 pb-14 sm:px-6 lg:px-8">
+      {
+        data.links.length > 0 && (
+          <div class="flex flex-wrap gap-3">
+            {data.links.map((link, index) => (
+              <a href={link.href} class:list={['btn', index === 0 ? 'btn-primary' : 'btn-outline']}>
+                {isGithub(link.href) ? <BrandIcon name="github" size={18} /> : <ExternalLink size={18} />}
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )
+      }
+
+      <!-- Key result -->
+      <section aria-labelledby="result" class="rounded-xl border border-accent/40 bg-surface-2 p-6 sm:p-8">
+        <h2 id="result" class="text-sm font-bold tracking-[0.2em] text-accent uppercase">Result</h2>
+        <p class="mt-3 text-4xl font-extrabold tracking-tight sm:text-5xl">{data.metric.value}</p>
+        <p class="mt-1 text-muted">{data.metric.label}</p>
+        <p class="mt-4 max-w-3xl text-lg leading-relaxed">{data.result}</p>
+      </section>
+
+      <!-- Context -->
+      <section aria-labelledby="context">
+        <h2 id="context" class="mb-3 text-2xl font-extrabold tracking-tight">Context</h2>
+        <p class="max-w-3xl text-lg leading-relaxed">{data.context}</p>
+      </section>
+
+      <!-- What I built -->
+      <section aria-labelledby="built">
+        <h2 id="built" class="mb-3 text-2xl font-extrabold tracking-tight">What I built</h2>
+        <ol class="divide-y divide-line border-y border-line">
+          {
+            data.built.map((step, index) => (
+              <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-x-3 rounded-md px-2 py-4 transition-colors hover:bg-surface-2 sm:grid-cols-[2.5rem_minmax(0,16rem)_minmax(0,1fr)] sm:gap-x-6">
+                <span class="text-right font-semibold text-muted tabular-nums">{index + 1}</span>
+                <h3 class="font-bold">{step.title}</h3>
+                <p class="col-start-2 leading-relaxed text-muted sm:col-start-3">{step.detail}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      {
+        (data.note || data.diagram) && (
+          <section aria-labelledby="architecture" class="space-y-4">
+            <h2 id="architecture" class="text-2xl font-extrabold tracking-tight">
+              Architecture
+            </h2>
+            {data.note && <p class="max-w-3xl leading-relaxed text-muted">{data.note}</p>}
+            {data.diagram === 'survey-platform' && <SurveyDiagram />}
+          </section>
+        )
+      }
+
+      <!-- Stack -->
+      <section aria-labelledby="stack">
+        <h2 id="stack" class="mb-3 text-2xl font-extrabold tracking-tight">Stack</h2>
+        <ul class="flex flex-wrap gap-2">
+          {data.stack.map((tech) => <li class="chip">{tech}</li>)}
+        </ul>
+      </section>
+
+      <!-- More work -->
+      <section aria-labelledby="more">
+        <h2 id="more" class="mb-5 text-2xl font-extrabold tracking-tight">More work</h2>
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+          {others.map((other) => <WorkCard item={other} />)}
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

@@ -2,7 +2,7 @@
 title: Internal survey platform with a three-level AI layer
 shortTitle: Internal survey platform
 category: Client work
-meta: AI Partners · Client: an international food group
+meta: "AI Partners · Client: an international food group"
 year: "2026"
 summary: An annual internal survey platform designed and shipped end to end for an international food group, with AI for translation, anonymisation and admin support.
 metric:

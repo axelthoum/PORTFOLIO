@@ -1,0 +1,289 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import Award from '@lucide/astro/icons/award';
+import Download from '@lucide/astro/icons/download';
+import GraduationCap from '@lucide/astro/icons/graduation-cap';
+import Languages from '@lucide/astro/icons/languages';
+import Mail from '@lucide/astro/icons/mail';
+import MapPin from '@lucide/astro/icons/map-pin';
+import Trophy from '@lucide/astro/icons/trophy';
+import Avatar from '../components/Avatar.astro';
+import BrandIcon from '../components/BrandIcon.astro';
+import Cover from '../components/Cover.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import WorkCard from '../components/WorkCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  getCredentials,
+  getEducation,
+  getExperience,
+  getProfile,
+  getSkills,
+  getWork,
+} from '../lib/content';
+
+const profile = await getProfile();
+const work = await getWork();
+const experience = await getExperience();
+const skills = await getSkills();
+const credentials = await getCredentials();
+const education = await getEducation();
+
+const competitions = credentials.filter((c) => c.data.kind === 'competition');
+const certifications = credentials.filter((c) => c.data.kind === 'certification');
+const degrees = education.filter((e) => e.data.kind === 'degree');
+const languages = education.filter((e) => e.data.kind === 'language');
+
+const title = `${profile.name} · ${profile.role}`;
+const description = `${profile.headline} ${profile.availability}.`;
+---
+
+<BaseLayout title={title} description={description}>
+  <!-- Hero -->
+  <section
+    aria-labelledby="hero-title"
+    class="bg-gradient-to-b from-teal-800/45 via-teal-900/10 to-transparent px-4 pt-6 pb-10 sm:px-6 lg:px-8 lg:pt-8"
+  >
+    <div
+      class="flex flex-col gap-6 rounded-xl bg-surface-2/70 p-6 shadow-xl shadow-black/20 sm:flex-row sm:items-center sm:gap-10 sm:p-8 lg:p-10"
+    >
+      <Avatar
+        name={profile.name}
+        photo={profile.photo}
+        class="size-32 shadow-2xl shadow-black/40 sm:size-44 lg:size-52"
+        textClass="text-5xl sm:text-6xl"
+      />
+      <div class="min-w-0">
+        <p class="text-xs font-bold tracking-[0.2em] text-muted uppercase sm:text-sm">
+          {profile.role} · {profile.availability}
+        </p>
+        <h1
+          id="hero-title"
+          class="mt-2 text-4xl leading-[1.05] font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
+        >
+          {profile.name}
+        </h1>
+        <p class="mt-4 max-w-2xl text-lg leading-relaxed sm:text-xl">{profile.headline}</p>
+        <p class="mt-3 flex items-center gap-2 text-muted">
+          <MapPin size={18} />
+          {profile.location}
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a href={profile.cv} download class="btn btn-primary">
+            <Download size={18} /> Download CV
+          </a>
+          <a href={`mailto:${profile.email}`} class="btn btn-outline">
+            <Mail size={18} /> Get in touch
+          </a>
+          <a href={profile.linkedin} class="btn btn-outline btn-icon" aria-label="LinkedIn" rel="me">
+            <BrandIcon name="linkedin" />
+          </a>
+          <a href={profile.github} class="btn btn-outline btn-icon" aria-label="GitHub" rel="me">
+            <BrandIcon name="github" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="space-y-14 px-4 pb-14 sm:px-6 lg:px-8">
+    <!-- Selected work -->
+    <section aria-labelledby="work">
+      <SectionHeading
+        id="work"
+        title="Selected work"
+        intro="Context, what I built, the result and the stack, for each project."
+      />
+      <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        {work.map((item) => <WorkCard item={item} />)}
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section aria-labelledby="experience">
+      <SectionHeading id="experience" title="Experience" />
+      <ol class="grid gap-3">
+        {
+          experience.map(({ data }) => (
+            <li class="flex gap-4 rounded-lg bg-surface-2 p-4 sm:gap-5 sm:p-5">
+              <Cover
+                size="sm"
+                from={data.cover.from}
+                to={data.cover.to}
+                label={data.short}
+                class="size-14 shrink-0 sm:size-20"
+              />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-col gap-x-4 sm:flex-row sm:items-baseline sm:justify-between">
+                  <h3 class="text-lg font-bold">
+                    {data.role} · {data.company}
+                  </h3>
+                  <p class="shrink-0 text-sm text-muted">
+                    {data.start} – {data.end}
+                  </p>
+                </div>
+                <p class="text-sm text-muted">
+                  {data.type} · {data.location}
+                </p>
+                {data.highlights.length > 0 && (
+                  <ul class="mt-3 grid gap-1.5">
+                    {data.highlights.map((highlight) => (
+                      <li class="flex gap-2.5 leading-relaxed">
+                        <span class="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                        {highlight}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+                {data.caseStudy && (
+                  <a
+                    href={`/work/${data.caseStudy}/`}
+                    class="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
+                  >
+                    Read the case study <ArrowRight size={16} />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <!-- Skills -->
+    <section aria-labelledby="skills">
+      <SectionHeading id="skills" title="Skills" />
+      <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {
+          skills.map(({ data }) => (
+            <div
+              class="relative min-h-44 overflow-hidden rounded-lg p-5 text-white"
+              style={`background-color:${data.color}`}
+            >
+              <h3 class="text-xl font-extrabold">{data.label}</h3>
+              <ul class="mt-4 flex flex-wrap gap-2">
+                {data.items.map((skill) => (
+                  <li class="rounded-full bg-black/25 px-3 py-1 text-sm font-semibold">{skill}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- Certifications and competitions -->
+    <section aria-labelledby="credentials" class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <SectionHeading id="credentials" title="Competitions" />
+        <ul class="grid gap-3">
+          {
+            competitions.map(({ data }) => (
+              <li class="flex gap-4 rounded-lg bg-surface-2 p-4">
+                <span class="grid size-11 shrink-0 place-items-center rounded-md bg-surface-3 text-accent">
+                  <Trophy size={20} />
+                </span>
+                <div>
+                  <h3 class="font-bold">{data.title}</h3>
+                  <p class="text-sm text-muted">
+                    {data.detail} · {data.date}
+                  </p>
+                  {data.caseStudy && (
+                    <a
+                      href={`/work/${data.caseStudy}/`}
+                      class="mt-1 inline-flex items-center gap-1.5 text-sm font-bold text-accent hover:underline"
+                    >
+                      See the project <ArrowRight size={16} />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <SectionHeading id="certifications" title="Certifications" />
+        <ul class="grid gap-3">
+          {
+            certifications.map(({ data }) => (
+              <li class="flex gap-4 rounded-lg bg-surface-2 p-4">
+                <span class="grid size-11 shrink-0 place-items-center rounded-md bg-surface-3 text-accent">
+                  <Award size={20} />
+                </span>
+                <div>
+                  <h3 class="font-bold">{data.title}</h3>
+                  <p class="text-sm text-muted">
+                    {data.issuer} · {data.date}
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Education and languages -->
+    <section aria-labelledby="education" class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <SectionHeading id="education" title="Education" />
+        <ul class="grid gap-3">
+          {
+            degrees.map(({ data }) => (
+              <li class="flex gap-4 rounded-lg bg-surface-2 p-4">
+                <span class="grid size-11 shrink-0 place-items-center rounded-md bg-surface-3 text-accent">
+                  <GraduationCap size={20} />
+                </span>
+                <div>
+                  <h3 class="font-bold">{data.title}</h3>
+                  <p class="text-sm text-muted">{data.date}</p>
+                  <p class="mt-1 leading-relaxed">{data.detail}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <SectionHeading id="languages" title="Languages" />
+        <ul class="grid gap-3">
+          {
+            languages.map(({ data }) => (
+              <li class="flex items-center gap-4 rounded-lg bg-surface-2 p-4">
+                <span class="grid size-11 shrink-0 place-items-center rounded-md bg-surface-3 text-accent">
+                  <Languages size={20} />
+                </span>
+                <div>
+                  <h3 class="font-bold">{data.title}</h3>
+                  <p class="text-sm text-muted">{data.detail}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section
+      aria-labelledby="contact"
+      class="rounded-xl bg-gradient-to-br from-teal-800/50 to-surface-2 p-6 sm:p-10"
+    >
+      <h2 id="contact" class="text-3xl font-extrabold tracking-tight sm:text-4xl">Let's talk</h2>
+      <p class="mt-3 max-w-2xl text-lg leading-relaxed">{profile.lookingFor}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-3">
+        <a href={`mailto:${profile.email}`} class="btn btn-primary">
+          <Mail size={18} />
+          {profile.email}
+        </a>
+        <a href={profile.linkedin} class="btn btn-outline" rel="me">
+          <BrandIcon name="linkedin" size={18} /> LinkedIn
+        </a>
+        <a href={profile.github} class="btn btn-outline" rel="me">
+          <BrandIcon name="github" size={18} /> GitHub
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
