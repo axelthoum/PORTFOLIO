@@ -1,0 +1,28 @@
+# Degrees and spoken languages.
+- id: ece
+  kind: degree
+  title: ECE Paris, Graduate School of Engineering
+  detail: MSc in Engineering, Data & Artificial Intelligence major. Graduating August 2027.
+  date: 2022–2027
+  order: 1
+- id: nmu
+  kind: degree
+  title: Nelson Mandela University, South Africa
+  detail: Exchange semester.
+  date: "2024"
+  order: 2
+- id: french
+  kind: language
+  title: French
+  detail: Native
+  order: 3
+- id: english
+  kind: language
+  title: English
+  detail: B2 (TOEIC in January 2027)
+  order: 4
+- id: spanish
+  kind: language
+  title: Spanish
+  detail: Basic
+  order: 5

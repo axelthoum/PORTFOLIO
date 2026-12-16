@@ -1,0 +1,38 @@
+# Work experience, most recent first (`order`). `caseStudy` links to src/content/work/<slug>.md
+- id: ai-partners
+  company: AI Partners
+  role: Agentic AI Engineer
+  type: Work-study
+  location: Paris, France
+  start: Sept. 2026
+  end: Aug. 2027
+  order: 1
+  cover: { from: "#0f766e", to: "#134e4a" }
+  highlights:
+    - Consultant and engineer at the same time, from client needs to production.
+    - Designed and delivered an internal survey platform for an international food group, saving the client 4 to 12 weeks of work.
+  caseStudy: survey-platform
+
+- id: credit-agricole-assurances
+  company: Crédit Agricole Assurances
+  role: Data Scientist
+  type: Work-study
+  location: Paris, France
+  start: Sept. 2025
+  end: Aug. 2026
+  order: 2
+  cover: { from: "#15803d", to: "#14532d" }
+  highlights:
+    - Built a company-wide churn score with machine learning.
+    - Migrated SAS programs to Python.
+
+- id: inca
+  company: French National Cancer Institute (INCa)
+  role: Data Analyst
+  type: Internship
+  location: Boulogne-Billancourt, France
+  start: June 2025
+  end: Aug. 2025
+  order: 3
+  cover: { from: "#be185d", to: "#831843" }
+  highlights: []

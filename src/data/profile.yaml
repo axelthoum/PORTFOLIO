@@ -1,0 +1,18 @@
+# Identity, hero text and contact details (single entry: keep the `main` key).
+main:
+  name: Axel Thoumyre
+  role: AI Engineer
+  headline: I design and ship LLM-powered applications end to end, from client needs to cloud deployment.
+  availability: Available from September 2027
+  location: Paris, France · open to relocation
+  lookingFor: >-
+    Looking for an AI engineer or AI consultant role (full-time, VIE or graduate
+    programme) from September 2027, in France or abroad: London, Dubai,
+    Singapore, Canada, Australia or the USA.
+  email: axel.thoumyre@gmail.com
+  linkedin: https://www.linkedin.com/in/axel-thoumyre-1b8933258
+  github: https://github.com/axelthoum
+  # File in public/. Replace it to update the CV.
+  cv: /CV_Axel_Thoumyre_EN.pdf
+  # Optional: path to a photo in public/, e.g. /photo.jpg. Initials are shown when empty.
+  # photo: /photo.jpg
