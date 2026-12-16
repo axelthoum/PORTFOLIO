@@ -5,6 +5,8 @@ main:
   headline: I design and ship LLM-powered applications end to end, from client needs to cloud deployment.
   availability: Available from September 2027
   location: Paris, France · open to relocation
+  # Short version of `lookingFor`, shown in the hero.
+  seeking: "Open to AI engineer and AI consultant roles: full-time, VIE or graduate programme"
   lookingFor: >-
     Looking for an AI engineer or AI consultant role (full-time, VIE or graduate
     programme) from September 2027, in France or abroad: London, Dubai,
@@ -14,5 +16,5 @@ main:
   github: https://github.com/axelthoum
   # File in public/. Replace it to update the CV.
   cv: /CV_Axel_Thoumyre_EN.pdf
-  # Optional: path to a photo in public/, e.g. /photo.jpg. Initials are shown when empty.
-  # photo: /photo.jpg
+  # Optional: path to a photo in public/. Initials are shown when empty.
+  photo: /photo.webp

@@ -79,6 +79,7 @@ const profile = defineCollection({
     availability: z.string(),
     location: z.string(),
     lookingFor: z.string(),
+    seeking: z.string(),
     email: z.email(),
     linkedin: z.url(),
     github: z.url(),

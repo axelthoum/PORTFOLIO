@@ -7,14 +7,16 @@ interface Props {
   class?: string;
   /** Tailwind text size for the initials. */
   textClass?: string;
+  /** Set when the name is already written next to the avatar. */
+  decorative?: boolean;
 }
 
-const { name, photo, class: className = 'size-10', textClass = 'text-sm' } = Astro.props;
+const { name, photo, class: className = 'size-10', textClass = 'text-sm', decorative = false } = Astro.props;
 ---
 
 {
   photo ? (
-    <img src={photo} alt={name} class:list={['rounded-full object-cover', className]} />
+    <img src={photo} alt={decorative ? '' : name} width="400" height="400" class:list={['rounded-full object-cover', className]} />
   ) : (
     <span
       class:list={[
