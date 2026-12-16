@@ -55,6 +55,17 @@ const work = defineCollection({
     note: z.string().optional(),
     /** Name of an architecture diagram component to show, if any. */
     diagram: z.enum(['survey-platform']).optional(),
+    /** Optional video, stored in public/media/. */
+    video: z
+      .object({
+        src: z.string(),
+        poster: z.string(),
+        /** Short text shown under the player. */
+        caption: z.string(),
+        /** Accessible description of what the video shows. */
+        title: z.string(),
+      })
+      .optional(),
   }),
 });
 

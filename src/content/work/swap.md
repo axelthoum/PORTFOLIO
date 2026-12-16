@@ -39,6 +39,11 @@ stack:
   - Next.js
   - TypeScript
   - Vercel
+video:
+  src: /media/swap-walkthrough.mp4
+  poster: /media/swap-walkthrough-poster.webp
+  title: "SWAP app walkthrough: a high-school student builds her profile and gets career suggestions"
+  caption: Walkthrough of the SWAP app (in French, with subtitles). Voiceover generated with ElevenLabs.
 links:
   - label: Live demo
     href: https://swap-orientation.vercel.app
