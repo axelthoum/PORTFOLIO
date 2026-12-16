@@ -1,0 +1,44 @@
+---
+/**
+ * Meter list: one row per score, each bar drawn against the scale maximum.
+ * Built as a real table so the numbers stay readable without the bars.
+ */
+interface Props {
+  caption: string;
+  max: number;
+  rows: { label: string; value: number }[];
+  note?: string;
+}
+
+const { caption, max, rows, note } = Astro.props;
+const format = (n: number) => n.toLocaleString('en-GB', { maximumFractionDigits: 1 });
+---
+
+<figure class="mt-6 max-w-3xl">
+  <table class="w-full border-separate border-spacing-y-3 text-left">
+    <caption class="mb-1 text-left text-sm font-bold text-muted">{caption}</caption>
+    <thead class="sr-only">
+      <tr><th scope="col">Run</th><th scope="col">Score (out of {max})</th></tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((row) => (
+          <tr title={`${row.label}: ${format(row.value)} / ${max}`}>
+            <th scope="row" class="w-40 pr-4 align-middle text-sm font-semibold sm:w-48">
+              {row.label}
+            </th>
+            <td class="align-middle">
+              <div class="flex items-center gap-3">
+                <div class="h-3 flex-1 overflow-hidden rounded-full bg-accent/15" aria-hidden="true">
+                  <div class="h-full rounded-full bg-accent" style={`width:${(row.value / max) * 100}%`} />
+                </div>
+                <span class="w-12 shrink-0 text-right font-bold tabular-nums">{format(row.value)}</span>
+              </div>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+  {note && <figcaption class="text-sm text-muted">{note}</figcaption>}
+</figure>

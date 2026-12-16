@@ -38,6 +38,10 @@ Each file is validated against the schema in `src/content.config.ts` during
 **Add a case study**: copy an existing file in `src/content/work/`, rename it
 (the file name becomes the URL, e.g. `my-project.md` → `/work/my-project/`) and
 edit the frontmatter. `order` sets its position.
+Optional fields: `video` (opens from a *Watch demo* button), `gallery`
+(screenshots), `scores` (before/after meters under the result) and `diagram`.
+Media files go in `public/media/`; company logos for the experience section go
+in `public/logos/` (`logo` field in `experience.yaml`).
 
 **Add a photo**: put the image in `public/` (e.g. `public/photo.jpg`) and set
 `photo: /photo.jpg` in `src/data/profile.yaml`. Initials are shown until then.

@@ -35,6 +35,7 @@ stack:
   - Ansible
   - Docker
   - Kubernetes
+diagram: devops-pipeline
 links:
   - label: GitHub
     href: https://github.com/axelthoum/DevOps_project_ece_spring_2026

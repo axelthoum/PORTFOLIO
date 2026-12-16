@@ -54,7 +54,20 @@ const work = defineCollection({
     /** Optional note, e.g. why there is no public repository. */
     note: z.string().optional(),
     /** Name of an architecture diagram component to show, if any. */
-    diagram: z.enum(['survey-platform']).optional(),
+    diagram: z.enum(['survey-platform', 'devops-pipeline']).optional(),
+    /** Optional meter list shown under the result, e.g. before/after scores. */
+    scores: z
+      .object({
+        caption: z.string(),
+        max: z.number(),
+        rows: z.array(z.object({ label: z.string(), value: z.number() })),
+        note: z.string().optional(),
+      })
+      .optional(),
+    /** Optional screenshots, stored in public/media/. */
+    gallery: z
+      .array(z.object({ src: z.string(), alt: z.string(), caption: z.string() }))
+      .default([]),
     /** Optional video, stored in public/media/. */
     video: z
       .object({

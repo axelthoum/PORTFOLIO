@@ -44,6 +44,19 @@ video:
   poster: /media/swap-walkthrough-poster.webp
   title: "SWAP app demo: a high-school student builds her profile and gets career suggestions"
   caption: Demo of the SWAP app (in French, with subtitles). All voices generated with ElevenLabs.
+gallery:
+  - src: /media/swap-home.webp
+    alt: "SWAP home page: 'What if you were a boy, would the AI advise you differently?', with the question asked to the AI where only the first name changes."
+    caption: Home page. The same question is asked to the AIs; only the first name changes.
+  - src: /media/swap-barometer.webp
+    alt: "SWAP Barometer: share of technical careers suggested, 26% for Léa versus 40% for Lucas, across 4 AIs."
+    caption: "The Barometer: 26% of tech careers for Léa vs 40% for Lucas, across 4 AIs."
+  - src: /media/swap-by-model.webp
+    alt: "SWAP Barometer, model by model: bars comparing the share of technical careers suggested to Léa and Lucas for Meta AI, DeepSeek, Le Chat and Gemini."
+    caption: The gap, model by model.
+  - src: /media/swap-career-paths.webp
+    alt: "SWAP student profile: career paths such as cybersecurity analysis and health data analysis, each justified by what the student said."
+    caption: For the student, each career path is justified by her own answers.
 links:
   - label: Live demo
     href: https://swap-orientation.vercel.app

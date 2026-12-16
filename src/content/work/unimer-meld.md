@@ -24,6 +24,13 @@ built:
 result: >-
   Macro-F1 rose from 9.3 (baseline) to 44.7 on the full MELD dataset. The main
   finding: the amount of training data is the real lever.
+scores:
+  caption: Macro-F1 (out of 100)
+  max: 100
+  rows:
+    - { label: Baseline, value: 9.3 }
+    - { label: Full MELD dataset, value: 44.7 }
+  note: "+35.4 points over the baseline."
 stack:
   - Python
   - PyTorch
