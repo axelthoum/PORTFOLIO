@@ -1,21 +1,21 @@
-# Skill groups shown as coloured tiles.
-- id: ai
+# Skill groups shown as coloured tiles, in `order`.
+- id: llm
   label: AI & LLMs
   order: 1
   color: "#7c3aed"
-  items: ["LLM APIs (Claude, GPT, Gemini, Mistral)", LangChain, LangGraph, MCP, RAG, n8n, Claude Code]
-- id: languages
-  label: Programming & data
+  items: ["LLMs (Claude, GPT, Gemini, Mistral…)", LLM API integration, OpenRouter, RAG, MCP]
+- id: agents
+  label: Agents & automation
   order: 2
-  color: "#0f766e"
-  items: [Python, SQL]
-- id: cloud
-  label: Cloud & DevOps
+  color: "#be185d"
+  items: [AI agents, LangChain, LangGraph, n8n, Copilot Studio, Claude Code, Codex]
+- id: data
+  label: Data & ML
   order: 3
-  color: "#c2410c"
-  items: ["GCP (Cloud Run)", Azure, Docker, GitLab CI/CD]
-- id: web
-  label: Web
+  color: "#0f766e"
+  items: [Python, SQL, SAS, R, Scoring, Segmentation, Power BI, R Shiny, Streamlit]
+- id: cloud
+  label: Dev & cloud
   order: 4
-  color: "#1d4ed8"
-  items: [Flask, React / Next.js]
+  color: "#c2410c"
+  items: [Flask, React / Next.js, PostgreSQL, Docker, GitLab CI/CD, "GCP (Cloud Run)", Azure]
