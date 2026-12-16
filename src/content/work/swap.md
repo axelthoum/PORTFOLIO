@@ -1,7 +1,7 @@
 ---
 title: "SWAP: measuring gender bias in AI career guidance"
 shortTitle: SWAP
-category: Competition · 2nd of 50 teams
+category: Competition · 2nd of 150 participants
 meta: Capgemini Positive Futures Challenge 2026 · with Rayan Malki
 year: "2026"
 summary: A testing pipeline that asks six LLMs the same career question, changing only the first name, to measure gender bias in their advice.
@@ -15,7 +15,7 @@ order: 2
 context: >-
   Students now ask AI assistants for career advice. With Rayan Malki,
   I set out to measure whether that advice changes with the student's gender.
-  The project took 2nd place out of 50 teams in the Capgemini Positive Futures
+  The project took 2nd place out of 150 participants in the Capgemini Positive Futures
   Challenge 2026.
 built:
   - title: Controlled test design
